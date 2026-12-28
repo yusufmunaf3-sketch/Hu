@@ -304,7 +304,7 @@ function compile(src, O = EXACT) {
 }
 
 function check(v) {
-  if (!v.isFinite()) throw Error('نتيجة غير معرّفة');
+  if (typeof v === 'number' ? !Number.isFinite(v) : !v.isFinite()) throw Error('نتيجة غير معرّفة');
   return v;
 }
 const fmt = (n, p = 40) => D(n).toSignificantDigits(p).toString().replace('e', 'E');
